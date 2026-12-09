@@ -1,0 +1,75 @@
+{
+  "sources": {
+    "reuse": {
+      "id": "reuse",
+      "label": "直接复用",
+      "short": "复用"
+    },
+    "adapt": {
+      "id": "adapt",
+      "label": "改造底座",
+      "short": "改造"
+    },
+    "new": {
+      "id": "new",
+      "label": "净新增",
+      "short": "新增"
+    }
+  },
+  "items": {
+    "p0-auth-login": {
+      "source": "reuse",
+      "baseRef": "packages/auth-core/src/session.ts",
+      "effortDays": 1,
+      "vendorNote": "直接复用成熟会话鉴权与登录锁定模块，仅配置业务文案与令牌有效期参数。"
+    },
+    "p0-auth-rbac": {
+      "source": "adapt",
+      "baseRef": "packages/rbac/src/policy.ts",
+      "effortDays": 2.5,
+      "vendorNote": "复用基础 RBAC 策略引擎，补充部门数据域过滤规则与操作审计钩子。"
+    },
+    "p0-workspace-project": {
+      "source": "adapt",
+      "baseRef": "packages/workspace/src/project.ts",
+      "effortDays": 3.5,
+      "vendorNote": "基于通用项目容器模型调整里程碑字段与看板状态列，补充附件归档联动。"
+    },
+    "p0-workspace-workflow": {
+      "source": "new",
+      "baseRef": "无（纯业务新增）",
+      "effortDays": 4.5,
+      "vendorNote": "结合本期立项、变更与验收单据流转规则新建审批流状态机与节点配置页。"
+    },
+    "p1-analytics-dashboard": {
+      "source": "adapt",
+      "baseRef": "packages/reporting/src/chart.ts",
+      "effortDays": 3,
+      "vendorNote": "复用通用聚合图表组件库，新增按部门/周期维度统计查询与明细导出适配。"
+    },
+    "p1-analytics-notify": {
+      "source": "reuse",
+      "baseRef": "packages/notify/src/webhook.ts",
+      "effortDays": 1.5,
+      "vendorNote": "直接复用站内信与 Webhook 推送网关，按需接入邮件通道并配置静默窗口。"
+    },
+    "p1-analytics-mobile": {
+      "source": "new",
+      "baseRef": "无（纯业务新增）",
+      "effortDays": 3.5,
+      "vendorNote": "新增移动端响应式待办审批页与轻量进度视图，需覆盖常见移动视口兼容性验证。"
+    },
+    "p2-platform-openapi": {
+      "source": "new",
+      "baseRef": "无（纯业务新增）",
+      "effortDays": 3,
+      "vendorNote": "三期建设独立 API Key 鉴权中间件、限流策略与 Webhook 签名重试队列。"
+    },
+    "p2-platform-ai": {
+      "source": "new",
+      "baseRef": "无（纯业务新增）",
+      "effortDays": 6,
+      "vendorNote": "已划为暂不做；后续立项需单独确认大模型接入合规边界、模型费用承担与提示词评测口径。"
+    }
+  }
+}

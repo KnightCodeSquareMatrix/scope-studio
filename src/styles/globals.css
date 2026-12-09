@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root {
+  --atelier-paper: #f6f3ec;
+  --atelier-elevated: #fdfbf7;
+  --atelier-surface: #ffffff;
+  --atelier-sand: #efe8dc;
+  --atelier-ink: #1f1d1a;
+  --atelier-muted: #696259;
+  --atelier-border: #e4ddd1;
+  --atelier-primary: #c85a32;
+  --atelier-success: #2f6f5e;
+  --atelier-warning: #b87d3b;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--atelier-paper);
+    color: var(--atelier-ink);
+    font-family:
+      -apple-system,
+      BlinkMacSystemFont,
+      "PingFang SC",
+      "Microsoft YaHei",
+      "Segoe UI",
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(200, 90, 50, 0.18);
+    color: var(--atelier-ink);
+  }
+}
+
+.font-mono-num {
+  font-family:
+    "JetBrains Mono",
+    "SFMono-Regular",
+    ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 自定义暖纸滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(105, 98, 89, 0.28) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(105, 98, 89, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(105, 98, 89, 0.45);
+}
+
+/* simple-mind-map 容器与编辑态样式净化 */
+.smm-mind-map-host {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  overscroll-behavior: contain;
+  background-color: var(--atelier-paper);
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.5) 0%, transparent 65%),
+    radial-gradient(circle, rgba(31, 29, 26, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+  background-position: 0 0, 11px 11px;
+  user-select: none;
+}
+
+.smm-mind-map-host svg {
+  display: block;
+}
+
+.smm-node-edit-wrap {
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Microsoft YaHei",
+    "Segoe UI",
+    sans-serif !important;
+  background-color: #ffffff !important;
+  color: var(--atelier-ink) !important;
+  border: 1.5px solid var(--atelier-primary) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 10px 28px -8px rgba(31, 29, 26, 0.24) !important;
+  text-align: center;
+  outline: none !important;
+  caret-color: var(--atelier-primary);
+  z-index: 1200 !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.smm-richtext-node-edit-wrap,
+.smm-mind-map-host .ql-editor {
+  color: var(--atelier-ink);
+  text-align: center;
+}
+
+.smm-expand-btn {
+  cursor: pointer;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.smm-expand-btn:hover circle {
+  stroke: var(--atelier-primary);
+}
+
+.smm-expand-btn-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600;
+  pointer-events: none;
+  user-select: none;
+}
+
+.mobile-scroll-x {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.mobile-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
